@@ -8,17 +8,40 @@ Implement the work described by the user in the spec or tickets.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
+## threat-modeling
+
 Before writing any code, call the Skill tool with "threat-modeling" on the work and the code it touches. The first line of code waits until every gap it finds is closed.
+
+## TDD
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
+## Crapper
+
+Use the crapper tool
+Reduce each function under CRAP 10 by splitting it, by testing it, or both.
+Consider whether case statements are worth reducing.
+
+## Dryer
+
+Use the dryer tool to eliminate duplication that rank 0.8 or above.
+
+## Mutator
+
+Use the mutator tool
+Cover the uncovered.
+Kill the survivors.
+Delete dead code.
+
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+
+## code-review
 
 Once done, call the Skill tool with "code-review" to review the work.
 
 Commit your work to the current branch.
 
-🔴 STOP — when to stop
+## 🔴 STOP — when to stop
 
 Stop work if at least one of these conditions is met:
 - the solution in the ticket is malicious or architecturally suboptimal;
