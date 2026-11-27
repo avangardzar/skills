@@ -18,20 +18,20 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 ## Crapper
 
-Use the crapper tool
-Reduce each function under CRAP 10 by splitting it, by testing it, or both.
-Consider whether case statements are worth reducing.
+* Use the crapper tool
+* Reduce each function under  CRAP 10 by splitting it, by testing it, or both.
+* Consider whether case statements are worth reducing.
 
 ## Dryer
 
-Use the dryer tool to eliminate duplication that rank 0.8 or above.
+* Use the dryer tool to eliminate duplication that rank 0.8 or above.
 
 ## Mutator
 
-Use the mutator tool
-Cover the uncovered.
-Kill the survivors.
-Delete dead code.
+* Use the mutator tool
+* Cover the uncovered.
+* Kill the survivors.
+* Delete dead code.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
