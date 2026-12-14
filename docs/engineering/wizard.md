@@ -52,6 +52,8 @@ The agent that writes a wizard never runs it end to end, because the script open
 | A one-off migration, a personal setup, a transition you'll never repeat | Save it to a scratch or `scripts/` path, run it, delete it |
 | A setup path the next person on the repo will also need | Commit it and link it from the README, so they run the script instead of re-asking an agent |
 
+The generated script can reuse plain double-quoted values in `.env`. It prompts again for values containing escapes, dollar signs or embedded double quotes. A value saved by `write_env` is available to later stages in the same run.
+
 ## Common questions
 
 **Do my API keys end up in the model's context?**
