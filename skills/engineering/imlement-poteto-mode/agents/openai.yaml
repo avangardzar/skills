@@ -1,0 +1,5 @@
+interface:
+  display_name: "Imlement Poteto Mode"
+  short_description: "Implement with Poteto's playbooks"
+policy:
+  allow_implicit_invocation: false
