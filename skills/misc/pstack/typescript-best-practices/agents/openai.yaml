@@ -1,0 +1,5 @@
+interface:
+  display_name: "TypeScript Best Practices"
+  short_description: "Apply TypeScript conventions to TS and TSX files"
+policy:
+  allow_implicit_invocation: false

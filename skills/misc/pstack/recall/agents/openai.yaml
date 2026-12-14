@@ -1,0 +1,5 @@
+interface:
+  display_name: "Recall"
+  short_description: "Reconstruct recent work from relevant records"
+policy:
+  allow_implicit_invocation: false

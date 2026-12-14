@@ -1,0 +1,5 @@
+interface:
+  display_name: "Poteto Help"
+  short_description: "Explain pstack setup and help choose a workflow"
+policy:
+  allow_implicit_invocation: false

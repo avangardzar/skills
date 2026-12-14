@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maintain Formal Verification Skill"
+  short_description: "Update formal verification as the code changes"
+policy:
+  allow_implicit_invocation: false

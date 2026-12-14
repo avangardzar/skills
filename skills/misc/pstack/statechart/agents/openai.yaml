@@ -1,0 +1,5 @@
+interface:
+  display_name: "Statechart"
+  short_description: "Check TLA+ or Lean models and visualize the results"
+policy:
+  allow_implicit_invocation: false

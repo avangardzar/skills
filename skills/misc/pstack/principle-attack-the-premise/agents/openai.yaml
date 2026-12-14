@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Attack The Premise"
+  short_description: "Test the assumption behind repeated failed fixes"
+policy:
+  allow_implicit_invocation: false

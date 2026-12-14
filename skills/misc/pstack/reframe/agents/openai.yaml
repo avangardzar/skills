@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Describe a problem using precise domain terminology"
+policy:
+  allow_implicit_invocation: false

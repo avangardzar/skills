@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Verification Skill"
+  short_description: "Build a skill that verifies user-facing behavior"
+policy:
+  allow_implicit_invocation: false

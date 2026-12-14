@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Model The Domain"
+  short_description: "Represent domain states and transitions directly"
+policy:
+  allow_implicit_invocation: false

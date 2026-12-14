@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Outcome Oriented Execution"
+  short_description: "Plan changes around the intended end state"
+policy:
+  allow_implicit_invocation: false

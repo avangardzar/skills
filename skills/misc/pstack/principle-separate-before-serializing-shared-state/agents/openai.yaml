@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Separate Before Serializing Shared State"
+  short_description: "Split shared state before serializing access"
+policy:
+  allow_implicit_invocation: false

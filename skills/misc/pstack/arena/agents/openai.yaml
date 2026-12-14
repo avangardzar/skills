@@ -1,0 +1,5 @@
+interface:
+  display_name: "Arena"
+  short_description: "Compare parallel implementations of the same brief"
+policy:
+  allow_implicit_invocation: false

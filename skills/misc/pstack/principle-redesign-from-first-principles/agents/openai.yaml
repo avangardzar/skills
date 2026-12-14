@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Redesign From First Principles"
+  short_description: "Revisit the design when requirements change"
+policy:
+  allow_implicit_invocation: false

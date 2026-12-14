@@ -1,0 +1,5 @@
+interface:
+  display_name: "Automate Me"
+  short_description: "Turn recurring work habits into a personal mode"
+policy:
+  allow_implicit_invocation: false

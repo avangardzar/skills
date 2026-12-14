@@ -1,0 +1,5 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Challenge a change with independent reviewers"
+policy:
+  allow_implicit_invocation: false

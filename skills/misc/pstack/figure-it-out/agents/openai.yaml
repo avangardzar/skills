@@ -1,0 +1,5 @@
+interface:
+  display_name: "Figure It Out"
+  short_description: "Write a verifiable playbook for a large task"
+policy:
+  allow_implicit_invocation: false

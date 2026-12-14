@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Guard The Context Window"
+  short_description: "Keep large reads and outputs out of the main context"
+policy:
+  allow_implicit_invocation: false
