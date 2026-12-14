@@ -40,13 +40,15 @@ No human ever writes to it. That is not a convention but a rule enforced by GitH
 
 ### `dev`, the work
 
-The only branch that receives commits. Dependabot targets it too.
+Develop changes here. GitHub protects `dev` against deletion and force pushes so it survives a promotion and open pull requests keep their base.
+
+Dependabot sends weekly version updates to `dev`. GitHub opens security updates against the default branch, `main`. For these PRs, change the base to `dev`, review the updated diff and wait for checks against the new base. The security alert can stay open until the fix reaches `main`.
 
 Picking up new work from upstream happens here as well: `upstream` is merged into `dev` by hand and conflicts are resolved on their merits. This is deliberately not automatic. Whether to take a new skill is a decision for a person, not for a robot.
 
 ### `main`, the shop window
 
-What plugin users actually see. The only way in is a promotion.
+What plugin users actually see. Promote a tested revision of `dev` by fast-forwarding `main`. The plugin workflow flags pull requests targeting `main` from any other source, including a fork's `dev` branch.
 
 A commit written straight to `main` costs the next promotion its fast-forward, which is why the branch carries the same protection against deletion and force-push.
 

@@ -14,6 +14,8 @@ on:
     branches: [dev, main]
   pull_request:
     branches: [dev, main]
+    # Changing a PR's base emits edited. Check the new merge result too.
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -24,6 +26,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check the promotion source
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        env:
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [[ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" || "$GITHUB_HEAD_REF" != dev ]]; then
+            echo "::error::Only this repository's dev branch can target main. Change the PR base to dev."
+            exit 1
+          fi
+
       - name: Fetch the commit under test
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
