@@ -1,6 +1,6 @@
 ## What it does
 
-Poteto mode picks a playbook for engineering work and ties delegation and verification to the outcome you asked for. It covers feature work, bug fixes, investigations, and pull requests.
+Poteto mode picks a playbook for an engineering task. Implementation ends with a pull request. An investigation or prototype can feed its findings back into the task or stand alone.
 
 ## When to reach for it
 
@@ -8,7 +8,17 @@ Invoke `/zar-skills:imlement-poteto-mode` in Claude Code or explicitly select `$
 
 ## Prerequisites
 
-The original playbooks use Cursor tools, the `poteto-agent` subagent, and companion skills from pstack. Their relative lookups expect those skills beside the Poteto mode directory. Some playbooks also call skills from `cursor-team-kit`. The pull request watcher uses Bun and the GitHub CLI.
+Some playbooks use Cursor tools, companion skills from pstack, or `cursor-team-kit`. Publishing a pull request requires access to the remote repository.
+
+## Common questions
+
+**Does pausing create a commit?**
+
+No. The agent records the branch, pending changes and checks in a resume note. The working tree and index stay intact.
+
+**Does the agent wait for CI after opening a pull request?**
+
+No. The agent reports the result when the pull request opens.
 
 ## It's working if
 
