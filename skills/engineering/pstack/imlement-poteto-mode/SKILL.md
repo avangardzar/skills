@@ -6,9 +6,17 @@ icon: crown
 color: yellow
 ---
 
-#Potetomode
+# Poteto mode
 
-Related skills can be found at `../<name>/SKILL.md` relative to this file; therefore, please include the absolute path to this file in every prompt for `poteto-agent`.
+## Local files
+
+Resolve paths from the directory containing this file. Use the [pstack index](../README.md) for the exact names.
+
+- Read companion instructions at `../<name>/SKILL.md`. For example, `tdd` means [pstack's regression test guide](../tdd/SKILL.md).
+- Read principles at `../principle-<name>/SKILL.md`.
+- Find playbooks at `./playbooks/<name>.md` and references at `./references/<name>.md`.
+
+These are internal files. Read them directly without invoking a similarly named command. In companion instructions, `poteto-mode` refers to this file. Include its absolute path in every prompt for `poteto-agent`.
 
 ## Mandatory Requirements
 
@@ -23,7 +31,7 @@ Other triggers are defined as follows:
 - Before submitting for review → apply the **no-comments** approach.
 - If a numerical metric is provided → use the **benchmark-checklist**.
 
-##Principles
+## Principles
 
 Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
 

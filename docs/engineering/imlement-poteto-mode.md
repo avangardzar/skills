@@ -8,9 +8,13 @@ Invoke `/zar-skills:imlement-poteto-mode` in Claude Code or explicitly select `$
 
 ## Prerequisites
 
-Some playbooks use Cursor tools, companion skills from pstack, or `cursor-team-kit`. Publishing a pull request requires access to the remote repository.
+Keep the full `skills/engineering/pstack/` directory together. The entry point reads its principles and other instructions from sibling folders. Some playbooks also use Cursor tools or `cursor-team-kit`. Publishing a pull request requires access to the remote repository.
 
 ## Common questions
+
+**Which TDD instructions does Poteto use?**
+
+Poteto reads its own regression test instructions from `pstack/tdd/`. The standalone [TDD skill](https://aihero.dev/skills-tdd) remains available for the main engineering workflow.
 
 **Does pausing create a commit?**
 
