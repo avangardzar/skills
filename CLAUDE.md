@@ -28,6 +28,14 @@ Every skill that dispatches a subagent says to start it with a fresh context win
 
 ## Agent skills
 
+### Issue tracker
+
+Issues and specs live in local Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+
 ### Triage labels
 
-Canonical names, unchanged. See `docs/agents/triage-labels.md`. Issues are judged against [`SCOPE.md`](./SCOPE.md).
+Use the canonical triage names in `docs/agents/triage-labels.md`. Judge issues against [`SCOPE.md`](./SCOPE.md).
+
+### Domain docs
+
+This repo uses a single context with a root `GLOSSARY.md`. See `docs/agents/domain.md` for the glossary and ADR locations.
