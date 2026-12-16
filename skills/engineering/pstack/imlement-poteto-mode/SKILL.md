@@ -16,7 +16,7 @@ Resolve paths from the directory containing this file. Use the [pstack index](..
 - Read principles at `../principle-<name>/SKILL.md`.
 - Find playbooks at `./playbooks/<name>.md` and references at `./references/<name>.md`.
 
-These are internal files. Read them directly without invoking a similarly named command. In companion instructions, `poteto-mode` refers to this file. Include its absolute path in every prompt for `poteto-agent`.
+These are internal files. Read them directly without invoking a similarly named command. In companion instructions, `poteto-mode` refers to this file.
 
 ## Mandatory Requirements
 
@@ -47,6 +47,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Experience First.** Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
 - **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
 - **Build the Lever.** Any non-trivial work. Build the tool that does or prove it (codemod, script, generator), not by hand. The tool is the artifact a reviewer reruns.
+- **Encode Lessons in Structure.** When an instruction or correction repeats, enforce the rule with a lint rule, metadata flag, runtime check, or script. If it requires judgment, highlight the instruction and give an example of the failure.
 
 **Architecture**
 
@@ -79,6 +80,20 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 ## Playbooks
 
-Match your task to a playbook and access its steps at `playbooks/<title>.md`, using the kebab-case version of the title. Begin by copying the steps into your `todolist` tool. Tasks that are large, end-to-end, or open-ended—as well as any tasks for which no suitable playbook exists—should be directed to the **"figure it out"** (investigative) workflow.
+For large, end-to-end, or open-ended tasks, or when no playbook fits, use [figure-it-out](../figure-it-out/SKILL.md). Otherwise, open the matching playbook below and begin by copying its steps into your `todolist` tool.
 
-Investigation, Bug Fix, Performance Issue, Uphill Climb, Runtime Analysis, Trace Analysis, Feature, Refactoring, Prototype, Visual Alignment, Skill Creation, Evaluation, Support, Release. Session Resumption, Safe Pause, Working Tree Cleanup.
+- [Authoring or modifying a skill](./playbooks/authoring-a-skill.md)
+- [Bug fix](./playbooks/bug-fix.md)
+- [Feature](./playbooks/feature.md)
+- [Hillclimb](./playbooks/hillclimb.md)
+- [Investigation](./playbooks/investigation.md)
+- [Multi-phase or multi-PR plan](./playbooks/multi-phase-plan.md)
+- [Opening a PR](./playbooks/opening-a-pr.md)
+- [Pause safely](./playbooks/pause-safely.md)
+- [Perf issue](./playbooks/perf-issue.md)
+- [Prototype](./playbooks/prototype.md)
+- [Refactoring](./playbooks/refactoring.md)
+- [Runtime forensics](./playbooks/runtime-forensics.md)
+- [Session pickup](./playbooks/session-pickup.md)
+- [Trace forensics](./playbooks/trace-forensics.md)
+- [Visual parity](./playbooks/visual-parity.md)

@@ -12,6 +12,10 @@ Keep the full `skills/engineering/pstack/` directory together. The entry point r
 
 ## Common questions
 
+**Who edits comments before review?**
+
+Comment Sicko reviews the files or diff you selected. It can remove comments and flag code that needs a fix. The main agent checks those edits and makes any changes to application code.
+
 **Which TDD instructions does Poteto use?**
 
 Poteto reads its own regression test instructions from `pstack/tdd/`. The standalone [TDD skill](https://aihero.dev/skills-tdd) remains available for the main engineering workflow.

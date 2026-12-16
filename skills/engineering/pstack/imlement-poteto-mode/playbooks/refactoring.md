@@ -2,7 +2,7 @@
 
 **You are managing a contract. The structure changes, but the behavior does not.** This is distinct from adding a new feature or fixing a bug.
 
-If, while tidying up, you discover a missing feature or an actual bug, separate these into distinct tasks; implement the structural changes first, anchored by the established contract. Redesign is permissible, but it should be classified as the addition of a feature. Large-scale or system-wide structural changes require the ability to "figure things out." This guide outlines an approach for changes ranging from local to medium in scope.
+If, while tidying up, you discover a missing feature or an actual bug, separate these into distinct tasks; implement the structural changes first, anchored by the established contract. Redesign is permissible, but it should be classified as the addition of a feature. This guide outlines an approach for changes ranging from local to medium in scope.
 
 1. First, lock in the behavioral contract. Study the affected subsystem to understand its contract, then create a "characterization test"—a snapshot or an equivalence-checking mechanism—that captures the current behavior before any structural changes are made. If no tests exist for this area, create such an "anchor" (or "pin") before you begin altering the structure. Note that type checking and linting do not constitute a capture of behavior.
 2. Give a name to the structure that is currently missing from the code, following the principle of "modeling the domain." If the existing code structure is already clear and localized, leave it as is—there is no need to overcomplicate things. Restructuring should lead to the removal of redundant branching or invalid states, rather than the introduction of new layers of indirection.

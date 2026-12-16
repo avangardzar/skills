@@ -26,6 +26,10 @@ Keep this directory together. The plugin exposes one command for pstack. Its ins
 - [Trace forensics](./imlement-poteto-mode/playbooks/trace-forensics.md)
 - [Visual parity](./imlement-poteto-mode/playbooks/visual-parity.md)
 
+## Agents
+
+- **[Comment Sicko](./agents/comment-sicko.md)**. Reviews and edits comments for [no-comments](./no-comments/SKILL.md) and flags code fixes for the parent. Adapted from [the original role](https://github.com/avangardzar/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/agents/comment-sicko.md).
+
 ## Internal instructions
 
 - **[architect](./architect/SKILL.md)**. Sketch types and module boundaries before coding.
