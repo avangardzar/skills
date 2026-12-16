@@ -1,9 +1,9 @@
-### Opening a PR
+### Creating a Pull Request (PR)
 
-Run once when an implementation playbook calls for it or the user requests publication. Complete checks and review before committing, then push before opening the PR.
+Initiate this process whenever the implementation scenario requires it or a user requests a release. Complete all checks and reviews before committing, and push your changes before opening a pull request.
 
-Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Run `/deslop` from `cursor-team-kit` over the diff before commit.
+Work within a Git feature branch—separate from the main branch—and ensure it contains no unrelated tasks. Rebase your work into small, manageable commits.
 
-Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
+Title: `type(scope): subject` (include the relevant symbol if the change affects it). Body: A concise description (under 40 lines) that can be read in about a minute. Include the following headings in order (omit any that are empty): `## Why`, `## What Changed`, `## Scope`, `## Trade-offs` (list only rejected alternatives that a reviewer might ask about), `## Blast Radius`, and `## Verification`.
 
-Stack follow-ups by base branch. Open PRs ready, through the run's PR tool with `draft: false`. Without one, use `gh pr create` without `--draft`, or `origin pr create --status open` when Origin's CLI resolves the repository. Opening a PR does not start a babysit.
+Target the appropriate base branch. To open a pull request (PR), use your PR-creation tool with the `draft: false` parameter (e.g., if using `gh pr create`, omit the `--draft` flag). Opening a pull request does not trigger the "babysitting" (automated oversight/monitoring) process.
