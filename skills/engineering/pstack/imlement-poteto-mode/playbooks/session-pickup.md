@@ -1,11 +1,12 @@
-### Session pickup
+### Resuming a Session
 
-**You own the resume point. Read the prior trail, don't redo it.**
+**You are taking responsibility for continuing the work. Review the history of previous actions—do not repeat them.**
 
-1. Locate the prior trail. A resume note, a local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names the path. Do not glob across `~/.cursor/projects/*/`, that crosses workspace boundaries and reads private chats from unrelated projects), a cloud-agent URL, or a pushed branch. Read the metadata overview and last messages first, then scan back for the decision points. Filter long transcripts locally to extract the timeline.
-2. Reconstruct operational state. The branch and worktree, what already landed (`git log`, `git diff` against the base), the open todos, the decisions made. The prior trail is authoritative input. Resist the bias to re-derive it.
-3. Diff done vs pending. Compare what shipped against what was planned, name the resume point and repeat only checks whose evidence is missing or stale.
-4. Route the remaining work to the matching playbook and pick the verdict: continue the execution, ship a finished recommendation, ratify or override a prior conclusion, or postmortem a failed run. The pickup playbook ends here. The routed playbook owns the rest.
-5. Verify the inherited claims against the original goal on the real artifact (the **principle-prove-it-works** skill). A passing prior self-report is not the proof.
+1. Locate the history of previous actions. This could be a note regarding the resumption of work or a ticket.
+Start by examining the metadata and the most recent messages, then reconstruct the sequence of events, identifying key decision points. If necessary, filter through extensive logs to establish a clear chronology.
+2. Restore the current working state. Assess the status of the branch and the working tree, verify what has already been implemented (using `git log` and `git diff` relative to the base branch), and clarify the list of pending tasks and previously made decisions. The existing history is your primary source of reliable information; do not attempt to re-derive what has already been established.
+3. Compare the work completed against the original plan. Evaluate the implemented results against the initial objectives, identify the point at which to resume, and re-run only those checks for which current data is unavailable.
+4. Direct the remaining work into an appropriate workflow (playbook) and decide on the next step: continue execution, deliver the final result, confirm or revise previous conclusions, or conduct a post-mortem analysis. This concludes the resumption phase; all subsequent work should follow the chosen workflow.
+5. Verify that the inherited results align with the original goal by examining actual artifacts (adhering to the "prove it works" principle). An agent’s claim that a task is complete does not, in itself, constitute proof.
 
-**Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, and the outcome.
+**Response:** Specify the stage at which the previous agent left off; detail what you have taken over and what—if anything—had to be redone (ideally, nothing). a resumption point; as well as the current result.
