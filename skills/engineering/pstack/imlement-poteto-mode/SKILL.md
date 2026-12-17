@@ -1,6 +1,6 @@
 ---
 name: imlement-poteto-mode
-description:style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
+description:"Poteto-mode" style: concise yet detailed responses, carefully crafted text free of "fluff," straightforward code, and verified results. This style is applied when using the "/poteto-mode" command or upon a specific request to work in this manner.
 disable-model-invocation: true
 icon: crown
 color: yellow
