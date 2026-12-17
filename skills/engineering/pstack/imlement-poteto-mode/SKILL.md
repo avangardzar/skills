@@ -18,7 +18,7 @@ Resolve paths from the directory containing this file. Use the [pstack index](..
 
 These are internal files. Read them directly without invoking a similarly named command. In companion instructions, `poteto-mode` refers to this file.
 
-## Mandatory Requirements
+## Non-negotiables
 
 The "Principles" section below serves as the foundation for every trigger. In your response, specify which principles influenced your decision and how they shaped your choices. Reference only those principles for which you have reviewed the corresponding `SKILL.md` files during the current session.
 
