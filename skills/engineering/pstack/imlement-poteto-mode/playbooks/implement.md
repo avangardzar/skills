@@ -5,7 +5,7 @@ Carry out the work described by the user in a specification or in tickets.
 If the user provides a link to a ticket, retrieve it from the issue-tracking system and state its title before beginning the work. If the link is ambiguous, ask for clarification.
 
 **During implementation, use:**
-The relevant `./playbooks/<name>.md` files and the specified *skill principles*.
+The relevant `./playbooks/<name>.md` files and *skill principles*.
 
 **Mandatory Procedures:**
 
