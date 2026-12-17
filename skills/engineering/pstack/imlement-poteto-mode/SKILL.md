@@ -82,18 +82,6 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 Choose by the requested outcome. State the chosen playbook and copy its steps into your `todolist` tool when available.
 
-1. **Check for implementation of agreed work first.** Open [Implement a ticket, spec, or agreed plan](./playbooks/implement.md) when the user asks to build what an existing ticket, set of tickets, spec, or plan agreed in this conversation describes. A ticket reference alone after the mode command (such as `#42`) also selects this playbook. A ticket and its parent spec together mean implement the ticket within the spec's constraints. This choice takes precedence over Feature, Bug fix, Refactoring, and the large-task fallback, even when the ticket spans layers.
-2. **Check the verb.** A request only to draft a spec, split tickets, plan, investigate, or review stays with that activity. Mentioning a ticket as background does not authorize implementation. A new feature or bug fix without agreed work uses its own playbook.
-3. **Otherwise** open the matching playbook below. For large, end-to-end, or open-ended work without an agreed implementation scope, or when no playbook fits, use [figure-it-out](../figure-it-out/SKILL.md).
-
-| Request | Playbook |
-| --- | --- |
-| Реализуй тикет №3 по спецификации, исправь расчёт скидки | Implement |
-| Выполни согласованный выше план | Implement |
-| Выясни причину ошибки из тикета №3 | Investigation |
-| Составь план реализации спецификации в несколько PR | Multi-phase or multi-PR plan |
-| Добавь экспорт в CSV | Feature |
-
 ### Other playbooks
 
 - [Authoring or modifying a skill](./playbooks/authoring-a-skill.md)
