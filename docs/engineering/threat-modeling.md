@@ -1,38 +1,44 @@
 ## What it does
 
-`threat-modeling` is the attacker's question list for a change. It maps the **attack surface** (every entry point where data or authority crosses a trust boundary), runs ten questions on each one, and records the answer as a table: entry point, threat, defense, failure test. A row with no defense is a **gap**, and a gap is your decision.
+`threat-modeling` identifies what a change puts at risk and how to prove each defense works. It assumes an attacker knows the code, automates attempts at scale, and can combine weaknesses. It also examines what happens if one component is already compromised.
 
-Every answer needs evidence: a `file:line`, or the [spec](https://www.aihero.dev/ai-coding-dictionary/spec) or [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) item that will build it. "Not applicable" needs a reason. The list assumes an attacker who has read all of the code and runs automated tools (including [models](https://www.aihero.dev/ai-coding-dictionary/model) tuned to find holes) that never get tired and chain small weaknesses together. A checklist ticked from memory cannot match that.
+The agent proposes a fix only when it can show how a reachable action violates a specific rule despite existing controls. Evidence can come from code and configuration, an isolated test, or explicit design decisions in a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) or [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket). You decide how to close a confirmed **gap** before the affected change proceeds.
 
 ## When to reach for it
 
-Type `/threat-modeling`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits. Most runs are pulled in by other skills:
+Run `/threat-modeling` explicitly during planning, implementation, or review. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) cannot start it on its own. Use it when a change affects any of the following.
 
-| Skill | When it runs the list |
-| --- | --- |
-| [grilling](https://aihero.dev/skills-grilling), [grill-one-by-one](https://aihero.dev/skills-grill-one-by-one) | during the interview, as a security branch of the design tree |
-| [to-spec](https://aihero.dev/skills-to-spec) | before writing the spec's Threats and Defenses table |
-| [to-tickets](https://aihero.dev/skills-to-tickets) | when a slice opens an entry point and the spec has no table |
-| [implement](https://aihero.dev/skills-implement), [implement-spec](https://aihero.dev/skills-implement-spec) | before the first line of code |
-| [tdd](https://aihero.dev/skills-tdd) | when an entry point has no named defense |
+- Requests, stored data, or calls to other systems
+- Permissions, secrets, or business rules that protect money or data
+- Dependencies, security settings, or build and deployment pipelines
 
-Reach for it directly when the question is "how could this be attacked?". Review needs no change to [code-review](https://aihero.dev/skills-code-review): put a security rule naming this skill in your repo's coding standard, and the Standards reviewer reaches for the list when it reads that rule.
+## How the principles and questions work together
 
-## The ten questions
+The agent selects the relevant principles from a set of 12 and explains the design decisions they affect. It checks all 17 questions at every affected entry point, including existing routes that rely on a changed rule. Each skipped case needs a reason.
 
-Authenticity, object and action rights, input as code, cost per sender, replay and race, least privilege, secrets and personal data, platform failure or spoofing, supply chain, and the failure test. They follow STRIDE and the OWASP API Security Top 10. Broken object-level authorization, the first entry on that list, is question two.
+For example, two refund requests can each be valid while their combined value exceeds the original payment. The failure test submits both requests at once and checks the total refunded. If the refund service itself is compromised, the next questions are what independently limits the loss, who gets an alert, and how to suspend access and reconcile payments.
 
 ## Common questions
 
-**Why run it again in implement if planning already did?**
-Planning cannot see everything. A ticket written before the list existed, work that skipped planning, or code that turns out different from what planning assumed all leave gaps. The implement pass checks the ticket against the real code, and costs one short line when nothing is missing.
+**Will a hypothetical risk delay the work?**
+
+No. For example, a handler may lack a local permission check because middleware already enforces it. The agent checks that route first. If it cannot establish whether the middleware runs, it records the missing evidence separately and continues without adding a duplicate check or opening a ticket.
+
+**Does this cover the whole application?**
+
+The scope follows the change across trust boundaries. A change to a shared permission check can affect many routes. Unrelated parts of the application remain outside the assessment.
+
+**Why repeat the check during implementation?**
+
+A plan can promise that only the owner may read a record. The implementation check looks for the actual enforcement point and a test showing that another user gets no data.
 
 ## It's working if
 
-- Each spec has a Threats and Defenses table, and each ticket that opens an entry point lists its defenses as acceptance criteria.
-- Each defense has a test that checks the refusal and goes red when the defense is removed.
-- Gaps reach you as questions before code exists, not as findings after release.
+- You can trace each unacceptable outcome to a defense and a test in the Threats and Defenses table.
+- You can tell which tests passed, which remain unrun, and what evidence is missing.
+- The report explains what a compromised component could still affect and how operators could detect, contain, and recover from the incident.
+- Each confirmed gap comes with evidence, the smallest sufficient fix, its cost, and the decision you need to make.
 
 ## Where it fits
 
-A **reach-for-it-anytime standalone** that the main chain (`grill-with-docs → to-spec → to-tickets → implement → code-review`) also pulls in at every step. Like [codebase-design](https://aihero.dev/skills-codebase-design), it holds one shared list that other skills call. The map of the whole set is [ask-matt](https://aihero.dev/skills-ask-matt).
+Run this standalone check before [to-spec](https://aihero.dev/skills-to-spec) to include the defenses in your plan. Run it again after implementation to verify them against the code. See [ask-matt](https://aihero.dev/skills-ask-matt) for the full map.

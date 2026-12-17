@@ -4,7 +4,7 @@ Adapted from [pstack](https://github.com/avangardzar/plugins/tree/0a7e681e52d454
 
 ## User-invoked
 
-- **[imlement-poteto-mode](./imlement-poteto-mode/SKILL.md)**. Choose a playbook for an engineering task, verify the result and open a PR for implementation work.
+- **[imlement-poteto-mode](./imlement-poteto-mode/SKILL.md)**. Choose a playbook and verify the result. Agreed work ends with a commit on the current branch. Other implementation playbooks can open a PR.
 
 Keep this directory together. The plugin exposes one command for pstack. Its instructions, including the local [TDD guide](./tdd/SKILL.md), belong to this workflow.
 
@@ -14,6 +14,7 @@ Keep this directory together. The plugin exposes one command for pstack. Its ins
 - [Bug fix](./imlement-poteto-mode/playbooks/bug-fix.md)
 - [Feature](./imlement-poteto-mode/playbooks/feature.md)
 - [Hillclimb](./imlement-poteto-mode/playbooks/hillclimb.md)
+- [Implement a ticket, spec, or agreed plan](./imlement-poteto-mode/playbooks/implement.md)
 - [Investigation](./imlement-poteto-mode/playbooks/investigation.md)
 - [Multi-phase or multi-PR plan](./imlement-poteto-mode/playbooks/multi-phase-plan.md)
 - [Opening a PR](./imlement-poteto-mode/playbooks/opening-a-pr.md)
