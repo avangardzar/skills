@@ -29,7 +29,7 @@ The playbook uses the results of your explicit [threat-modeling](https://aihero.
 
 **Who edits comments before review?**
 
-Comment Sicko reviews the files or diff you selected. It can remove comments and flag code that needs a fix. The main agent checks those edits and makes any changes to application code.
+The Implement playbook runs pstack's `no-comments` check on the ticket changes after the quality tools. Comment Sicko can remove comments and flag code that needs a fix. The main agent checks those edits and applies accepted fixes before the full test suite and code review.
 
 **Which TDD instructions does Poteto use?**
 
