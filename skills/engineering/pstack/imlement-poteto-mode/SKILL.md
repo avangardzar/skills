@@ -1,6 +1,6 @@
 ---
 name: imlement-poteto-mode
-description: Use Poteto's engineering playbooks to implement tickets and specs, investigate problems, and verify changes.
+description:style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
 disable-model-invocation: true
 icon: crown
 color: yellow
