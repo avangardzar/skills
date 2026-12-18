@@ -1,5 +1,0 @@
-interface:
-  display_name: "Benchmark Checklist"
-  short_description: "Check a benchmark before trusting its results"
-policy:
-  allow_implicit_invocation: false

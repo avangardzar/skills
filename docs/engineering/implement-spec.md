@@ -27,7 +27,7 @@ Before any implementer starts, the orchestrator runs [threat-modeling](https://a
 
 ## The integration branch
 
-Each ticket gets a new implementer with a fresh context window. Review fixes also go to a fresh implementer. Everything lands on one branch. Each implementer:
+Everything lands on one branch. Each implementer:
 
 1. confirms its worktree is based on the integration branch before it starts,
 2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time,

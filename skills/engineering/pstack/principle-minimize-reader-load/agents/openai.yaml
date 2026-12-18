@@ -1,5 +1,0 @@
-interface:
-  display_name: "Principle Minimize Reader Load"
-  short_description: "Reduce indirection and hidden state for readers"
-policy:
-  allow_implicit_invocation: false

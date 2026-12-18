@@ -1,5 +1,0 @@
-interface:
-  display_name: "In Your Own Words"
-  short_description: "Restate the user's goal and the problem to solve"
-policy:
-  allow_implicit_invocation: false

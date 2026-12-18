@@ -48,8 +48,6 @@ The first three ship as templates in the skill and work out of the box. Local ma
 
 "Other" is a full option too. It is how Jira, Linear, Azure DevOps and Beads all work. You describe the workflow, the skill records your prose in `docs/agents/issue-tracker.md`, and the downstream skills follow the prose. Users have already built this: a Jira-over-[MCP](https://www.aihero.dev/ai-coding-dictionary/mcp) variant, a Gitea CLI shaped like `gh`, a hand-built local dashboard.
 
-Setup offers to migrate legacy `CONTEXT.md` files to `GLOSSARY.md`. For GitHub and GitLab trackers it checks that the CLI can reach your project and asks for the repository URL if the remote is missing.
-
 ## Common questions
 
 **Do I have to use GitHub?**

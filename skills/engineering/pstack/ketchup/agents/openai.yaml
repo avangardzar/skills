@@ -1,5 +1,0 @@
-interface:
-  display_name: "Ketchup"
-  short_description: "Summarize what changed and what needs a decision"
-policy:
-  allow_implicit_invocation: false

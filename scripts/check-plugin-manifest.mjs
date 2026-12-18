@@ -5,7 +5,7 @@
 //    Claude Code uses the commit SHA of `main` as the version, so every push to
 //    `main` reaches users. A version string would pin them to it until bumped.
 // 2. plugin.json's `skills` array is exactly the promoted set: every skill
-//    in engineering and productivity, including pstack's single entry point.
+//    under skills/engineering/ and skills/productivity/, nothing else.
 //
 // Exits 1 with one line per problem; prints a single OK line otherwise.
 
@@ -47,12 +47,6 @@ const promoted = ["engineering", "productivity"].flatMap((bucket) =>
     .filter((d) => d.isDirectory() && existsSync(join(repo, "skills", bucket, d.name, "SKILL.md")))
     .map((d) => `./skills/${bucket}/${d.name}`),
 );
-// The sibling SKILL.md files are read directly by the pstack entry point.
-const poteto = "./skills/engineering/pstack/imlement-poteto-mode";
-if (!existsSync(join(repo, poteto, "SKILL.md"))) {
-  problems.push(`Missing pstack entry point: ${poteto}/SKILL.md`);
-}
-promoted.push(poteto);
 const listed = plugin.skills ?? [];
 
 for (const path of promoted) {

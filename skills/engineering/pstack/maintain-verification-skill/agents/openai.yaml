@@ -1,5 +1,0 @@
-interface:
-  display_name: "Maintain Verification Skill"
-  short_description: "Keep a project verification skill up to date"
-policy:
-  allow_implicit_invocation: false

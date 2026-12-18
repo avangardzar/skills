@@ -1,5 +1,0 @@
-interface:
-  display_name: "No Comments"
-  short_description: "Review code comments and enforce useful rules"
-policy:
-  allow_implicit_invocation: false

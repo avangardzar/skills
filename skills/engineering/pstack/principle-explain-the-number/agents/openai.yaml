@@ -1,5 +1,0 @@
-interface:
-  display_name: "Principle Explain The Number"
-  short_description: "Explain what a measurement captures and implies"
-policy:
-  allow_implicit_invocation: false

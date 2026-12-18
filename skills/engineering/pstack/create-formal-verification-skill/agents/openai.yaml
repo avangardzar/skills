@@ -1,5 +1,0 @@
-interface:
-  display_name: "Create Formal Verification Skill"
-  short_description: "Build a formal verification skill for a project"
-policy:
-  allow_implicit_invocation: false

@@ -8,8 +8,6 @@ Skills are organized into bucket folders under `skills/`:
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
 
-The [pstack directory](./skills/engineering/pstack/README.md) has one promoted skill, [imlement-poteto-mode](./skills/engineering/pstack/imlement-poteto-mode/SKILL.md). Its sibling folders retain the upstream `SKILL.md` layout as internal instructions. List them only in the pstack index. Only the entry point gets a plugin command, a docs page and a router entry.
-
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace (a fallback the install block explains, not the documented route). Run `claude plugin validate . --strict` and `node scripts/check-plugin-manifest.mjs` after touching either manifest. Neither manifest carries a `version`: Claude Code then versions the plugin by the commit SHA of `main`, so every push to `main` reaches users with nothing to bump (CI enforces this, and that the `skills` array is exactly the promoted set). Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
@@ -26,18 +24,8 @@ To (re)link every skill the plugin does not ship (everything outside the promote
 
 No em-dashes anywhere in this repo's prose (`SKILL.md` files, docs, `README.md`, `CHANGELOG.md`, ADRs, changesets, code comments). Where a sentence reaches for one, rewrite it instead with a comma, colon, period, parentheses, or a conjunction, whichever the sentence actually wants; never do a blind character substitution.
 
-Every skill that dispatches a subagent says to start it with a fresh context window. Some harnesses (Codex, for one) fork the parent conversation by default, and a fork inherits the parent's context, which is what the subagent was meant to escape.
-
 ## Agent skills
-
-### Issue tracker
-
-Issues and specs live in local Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Use the canonical triage names in `docs/agents/triage-labels.md`. Judge issues against [`SCOPE.md`](./SCOPE.md).
-
-### Domain docs
-
-This repo uses a single context with a root `GLOSSARY.md`. See `docs/agents/domain.md` for the glossary and ADR locations.
+Canonical names, unchanged. See `docs/agents/triage-labels.md`. Issues are judged against [`SCOPE.md`](./SCOPE.md).

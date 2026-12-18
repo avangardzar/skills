@@ -1,5 +1,0 @@
-interface:
-  display_name: "Make Bot UI"
-  short_description: "Build a web interface for a Grok Bot webhook"
-policy:
-  allow_implicit_invocation: false

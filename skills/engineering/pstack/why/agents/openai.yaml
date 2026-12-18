@@ -1,5 +1,0 @@
-interface:
-  display_name: "Why"
-  short_description: "Explain the evidence behind a decision or number"
-policy:
-  allow_implicit_invocation: false

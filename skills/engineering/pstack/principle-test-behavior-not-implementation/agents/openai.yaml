@@ -1,5 +1,0 @@
-interface:
-  display_name: "Principle Test Behavior Not Implementation"
-  short_description: "Test observable behavior through stable interfaces"
-policy:
-  allow_implicit_invocation: false

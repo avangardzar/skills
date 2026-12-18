@@ -37,11 +37,6 @@ done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' \
 
 promoted=()
 while IFS= read -r -d '' skill_md; do
-  # Only the entry point is public. Its siblings include a private tdd guide.
-  case "$skill_md" in
-    "$REPO/skills/engineering/pstack/imlement-poteto-mode/SKILL.md") ;;
-    "$REPO/skills/engineering/pstack/"*) continue ;;
-  esac
   promoted+=("$(basename "$(dirname "$skill_md")")")
 done < <(find "$REPO/skills/engineering" "$REPO/skills/productivity" -name SKILL.md -not -path '*/node_modules/*' -print0)
 
@@ -65,13 +60,12 @@ for DEST in "${DESTS[@]}"; do
   # Clear out every link an earlier run left that this run would not make: a
   # promoted skill (the plugin's duplicate), a skill since renamed, moved to
   # another bucket, or deleted (a dangling link), and links from any other
-  # clone of the repo. Also recognize links to the old and new pstack folders.
+  # clone of the repo. A link is ours when it points at skills/<bucket>/<name>.
   for target in "$DEST"/*; do
     [ -L "$target" ] || continue
     name="$(basename "$target")"
     link="$(readlink "$target")"
     case "$link" in
-      */skills/engineering/pstack/"$name"|*/skills/misc/pstack/"$name"|*/skills/misc/pstack-extras/"$name") ;;
       */skills/engineering/"$name"|*/skills/productivity/"$name"|*/skills/in-progress/"$name"|*/skills/misc/"$name"|*/skills/deprecated/"$name") ;;
       *) continue ;;
     esac

@@ -1,5 +1,0 @@
-interface:
-  display_name: "TDD"
-  short_description: "Use a failing test to drive a focused change"
-policy:
-  allow_implicit_invocation: false
