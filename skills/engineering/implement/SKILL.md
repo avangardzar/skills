@@ -39,8 +39,6 @@ Run typechecking regularly and single test files regularly.
 
 Read and follow [no-comments procedure](../no-comments/PROCEDURE.md) on the code changes made for this work, including uncommitted changes.
 
-Run the full test suite once on the resulting code.
-
 ## code-review
 
 Once done, commit your work to the current branch.
