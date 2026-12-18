@@ -234,7 +234,13 @@ Software engineering fundamentals matter more than ever. These skills are my bes
 
 ## Reference
 
-These split on one axis: who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+Skills are grouped by who can invoke them.
+
+- **User-invoked**: you type the skill's name (e.g. `/grill-me`).
+- **Dependency-invoked**: you type its name, or another active skill explicitly loads its shared procedure.
+- **Model-invoked**: you type its name, another skill calls it, or the agent reaches for it automatically when the task fits.
+
+See [invocation modes](./.agents/invocation.md) for the authoring rules.
 
 ### Engineering
 
