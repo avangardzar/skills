@@ -6,9 +6,9 @@ A comment survives only when there is evidence that it meets a keep-list excepti
 
 ## When to reach for it
 
-Type `/no-comments` to clean an existing change, or run [implement](https://aihero.dev/skills-implement), which explicitly loads the no-comments procedure before its final tests and review. The dependency-invoked mode leaves the timing in your hands or in the calling skill's workflow.
+Type `/no-comments` to clean an existing change, or run [implement](https://aihero.dev/skills-implement), which explicitly reads and follows the no-comments `SKILL.md` before commit and review. The dependency-invoked mode leaves the timing in your hands or in the calling skill's workflow.
 
-The procedure and agent definition are preserved from pstack. Execution requires the original pstack dependencies, including `poteto-mode`, `why`, `architect`, `principle-fix-root-causes` and `principle-redesign-from-first-principles`. Adaptation to the zar-skills harnesses is pending. You can give it a set of files or a diff. The default scope is the current diff against the base branch, including the working tree.
+The skill and agent definition are preserved from pstack. Execution requires the original pstack dependencies, including `poteto-mode`, `why`, `architect`, `principle-fix-root-causes` and `principle-redesign-from-first-principles`. Adaptation to the zar-skills harnesses is pending. You can give it a set of files or a diff. The default scope is the current diff against the base branch, including the working tree.
 
 ## Common questions
 
@@ -29,8 +29,8 @@ Comment Sicko edits comments in the supplied scope and identifies the exact symb
 - A fresh reviewer inspects the supplied change and reports the touched files, deletions and findings.
 - Every retained comment has evidence for a keep-list exception.
 - The parent fixes accepted root causes in scope and reports unresolved work, including any unenforced constraints.
-- The comment pass finishes before the final test and code review stages of `implement`.
+- The comment pass finishes before the commit and code review stages of `implement`.
 
 ## Where it fits
 
-[Implement](https://aihero.dev/skills-implement) uses this skill to clean the change before final verification and [code-review](https://aihero.dev/skills-code-review). You can also run it independently on a scoped change. [Ask-matt](https://aihero.dev/skills-ask-matt) routes between these workflows.
+[Implement](https://aihero.dev/skills-implement) uses this skill to clean the change before commit and [code-review](https://aihero.dev/skills-code-review). You can also run it independently on a scoped change. [Ask-matt](https://aihero.dev/skills-ask-matt) routes between these workflows.

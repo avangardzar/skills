@@ -37,7 +37,7 @@ Run typechecking regularly and single test files regularly.
 
 ## no-comments
 
-Read and follow [no-comments procedure](../no-comments/PROCEDURE.md) on the code changes made for this work, including uncommitted changes.
+Read and follow [no-comments](../no-comments/SKILL.md) on the code changes made for this work, including uncommitted changes.
 
 ## code-review
 
