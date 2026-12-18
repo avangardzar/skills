@@ -33,7 +33,13 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 * Kill the survivors.
 * Delete dead code.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+Run typechecking regularly and single test files regularly.
+
+## no-comments
+
+Read and follow [no-comments procedure](../no-comments/PROCEDURE.md) on the code changes made for this work, including uncommitted changes.
+
+Run the full test suite once on the resulting code.
 
 ## code-review
 
