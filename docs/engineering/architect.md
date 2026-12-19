@@ -6,10 +6,6 @@
 
 Type `/architect` or run a skill that explicitly reads its instructions. Use it when a specific change crosses several systems or the same workaround keeps coming back.
 
-## Prerequisites
-
-For a large or contested design, the skill calls for pstack's `arena` skill. This plugin does not include `arena`.
-
 ## Common questions
 
 **How much detail should I expect?**
