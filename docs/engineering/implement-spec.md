@@ -51,9 +51,9 @@ No, not any more. One user who liked the in-progress version had exactly this co
 
 Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
 
-**Does it drive tdd like implement does?**
+**Does it use the same testing workflow as `implement`?**
 
-It does now, though it didn't at first. Users running the in-progress version noticed that "the implementer subagents don't inherit the /tdd directive", so red-green stopped as soon as they scaled up from one ticket to a whole spec. Each implementer now builds its ticket with `tdd`. There is still no step where you agree seams interactively, as there is in an `implement` session, so name the seams in the spec or the tickets if you want them pinned.
+Each implementer uses `tdd` for its ticket. Only `implement` switches to [tdd-bug-fix](https://aihero.dev/skills-tdd-bug-fix) for bug fixes. Name the agreed test seams in the spec or tickets so background implementers have them up front.
 
 **Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
 

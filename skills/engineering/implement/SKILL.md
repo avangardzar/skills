@@ -14,7 +14,8 @@ Before writing any code, call the Skill tool with "threat-modeling" on the work 
 
 ## TDD
 
-Where possible, read and follow [tdd](../tdd/SKILL.md) for this work at the pre-agreed seams.
+- When implementing new behavior, read and follow [tdd](../tdd/SKILL.md).
+- When fixing a bug, read and follow [tdd-bug-fix](../tdd-bug-fix/SKILL.md).
 
 ## Rerunning checks
 

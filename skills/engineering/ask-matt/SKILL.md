@@ -29,7 +29,7 @@ The route most work travels. You have an idea and want it built.
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/implement`** right here, in the same context window.
 
-   **`/tdd`** is an explicit dependency of both implementation flows. `/implement` and each `/implement-spec` implementer read its instructions and build one red-green slice at a time. You can also type `/tdd` to build a concrete behaviour test-first without a full spec. The agent cannot start it on its own.
+   `/implement` uses **`/tdd`** for new behaviour and **`/tdd-bug-fix`** for bug fixes. Each `/implement-spec` implementer uses `/tdd` for its ticket. You can also run either TDD skill directly. Both require a user request or an explicit dependency.
 
    Both flows close with **`/code-review`**, which checks the diff against standards and the spec. `/implement` runs **`/no-comments`** before commit and review. `/implement-spec` runs one review over the integration branch. For an existing change, invoke `/no-comments` directly to check comments or `/code-review` to review a branch or PR against a fixed point.
 

@@ -6,7 +6,7 @@ If a reliable test would require extensive setup, the skill uses the closest pra
 
 ## When to reach for it
 
-Type `/tdd-bug-fix` or run a skill that explicitly depends on it. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) cannot start it on its own.
+Type `/tdd-bug-fix` directly or run [implement](https://aihero.dev/skills-implement) on a bug fix. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) cannot start it on its own.
 
 | Your situation | Skill |
 | --- | --- |

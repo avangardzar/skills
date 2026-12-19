@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [no-comments](https://aihero.dev/skills-no-comments) then commits to the current branch, then runs [code-review](https://aihero.dev/skills-code-review) on the session's commits and commits any fixes.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it chooses a testing workflow for the change. It typechecks as it goes, runs [no-comments](https://aihero.dev/skills-no-comments) and commits to the current branch. It then runs [code-review](https://aihero.dev/skills-code-review) on the session's commits and commits any fixes.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
 
@@ -34,14 +34,16 @@ A run has six steps, in order:
 
 1. Read the ticket and its spec, if it has one, and work out the seams.
 2. Run [threat-modeling](https://aihero.dev/skills-threat-modeling) on the work and the code it touches. A gap stops the run before any code: you agree the fix, the ticket and spec are amended, then the build starts. This catches what planning missed, tickets written before the threat list existed, and work that never went through planning.
-3. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
+3. Follow the testing workflow for the change.
+   - For new behaviour, [tdd](https://aihero.dev/skills-tdd) guides one red-green cycle per behaviour at an agreed seam.
+   - For a bug fix, [tdd-bug-fix](https://aihero.dev/skills-tdd-bug-fix) reproduces the failure and verifies the fix with a regression test or the closest practical check.
 4. Typecheck often, run single test files as it goes.
 5. Run [no-comments](https://aihero.dev/skills-no-comments) once per `implement` run on all changes for the work, including uncommitted changes.
 6. Commit to the current branch, then run [code-review](https://aihero.dev/skills-code-review) once on all session commits. The main agent fixes confirmed findings, verifies the fixes itself and commits them without restarting the reviewers.
 
 One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
 
-## Pre-agreed seams
+## Pre-agreed seams for new behaviour
 
 The skill's central idea is the **seam**, the public boundary you observe behaviour at without reaching inside. Tests live at seams. When the seam is agreed before any code exists, the tests last, and you can rewrite the implementation underneath without changing them.
 
@@ -76,7 +78,8 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
-- The trace shows the agent reading `tdd/SKILL.md` before writing the first test at an agreed seam.
+- For new behaviour, the agent reads `tdd/SKILL.md` and tests at an agreed seam.
+- For a bug fix, the agent reads `tdd-bug-fix/SKILL.md` and reports the regression check it ran.
 - Typechecks and single test files run repeatedly. Once `no-comments` succeeds, later fixes never restart it.
 - The run reaches a commit on your current branch without you prompting it to carry on.
 - After a fix, the agent reruns only the affected checks at the smallest possible scope (test, file, or suite), then continues where it left off. It repeats the whole cycle only if the fix affects every check.
@@ -90,7 +93,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; [no-comments](https://aihero.dev/skills-no-comments), which cleans the scoped changes before commit; and [code-review](https://aihero.dev/skills-code-review), which it runs after committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+[To-tickets](https://aihero.dev/skills-to-tickets) produces the tickets and records the dependencies that determine their order. `implement` builds the ticket as written, so settle its scope during planning. After testing, [no-comments](https://aihero.dev/skills-no-comments) checks comments before commit and [code-review](https://aihero.dev/skills-code-review) reviews the committed work.
 
 That trust is why [wayfinder](https://aihero.dev/skills-wayfinder) merges onto the chain at [to-spec](https://aihero.dev/skills-to-spec) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
 
