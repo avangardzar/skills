@@ -85,6 +85,8 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 
 - Use **`/why`** to trace an existing decision through commits and pull requests.
 - Use **`/architect`** to compare two designs for a specific change before coding.
+- Use **`/principle-fix-root-causes`** to trace a bug to its source.
+- Use **`/principle-redesign-from-first-principles`** to rethink a design around a new requirement.
 
 ## Standalone
 

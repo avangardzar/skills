@@ -10,7 +10,7 @@ Type `/no-comments` to clean an existing change, or run [implement](https://aihe
 
 You can give it a set of files or a diff. The default scope is the current diff against the base branch, including the working tree.
 
-In Codex, a worker reads the bundled Comment Sicko instructions and reviews the change using `gpt-6.2-sol` with medium reasoning. The plugin includes [why](https://aihero.dev/skills-why) for tracing decisions and [architect](https://aihero.dev/skills-architect) for sketching fixes. The repair step still references pstack's `principle-fix-root-causes` and `principle-redesign-from-first-principles`.
+In Codex, a worker reads the bundled Comment Sicko instructions and reviews the change using `gpt-6.2-sol` with medium reasoning. The plugin includes [why](https://aihero.dev/skills-why) for tracing decisions and [architect](https://aihero.dev/skills-architect) for sketching fixes. The repair step uses the bundled [root cause](https://aihero.dev/skills-principle-fix-root-causes) and [redesign](https://aihero.dev/skills-principle-redesign-from-first-principles) principles only within the supplied scope.
 
 ## Common questions
 
