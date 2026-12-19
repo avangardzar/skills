@@ -23,6 +23,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 
 Reachable by the human or an active skill that explicitly reads and follows its `SKILL.md`.
 
+- **[tdd-bug-fix](./tdd-bug-fix/SKILL.md)** reproduces a bug with a focused regression test or the closest practical check, then verifies the fix.
 - **[no-comments](./no-comments/SKILL.md)**: Run a fresh comment reviewer, fix the root causes of accepted findings, and offer encodings for constraints. `implement` runs it before commit and review.
 - **[why](./why/SKILL.md)** traces a decision through commits and pull requests, separating evidence from inference.
 - **[architect](./architect/SKILL.md)** compares two designs for a change and recommends one before coding starts.
