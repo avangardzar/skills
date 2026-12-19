@@ -14,7 +14,7 @@ Before writing any code, call the Skill tool with "threat-modeling" on the work 
 
 ## TDD
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+Where possible, read and follow [tdd](../tdd/SKILL.md) for this work at the pre-agreed seams.
 
 ## Rerunning checks
 

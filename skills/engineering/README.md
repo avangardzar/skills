@@ -23,6 +23,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 
 Reachable by the human or an active skill that explicitly reads and follows its `SKILL.md`.
 
+- **[tdd](./tdd/SKILL.md)** builds features or fixes bugs test-first, one behaviour at a time. Both `implement` and `implement-spec` use it.
 - **[tdd-bug-fix](./tdd-bug-fix/SKILL.md)** reproduces a bug with a focused regression test or the closest practical check, then verifies the fix.
 - **[no-comments](./no-comments/SKILL.md)**: Run a fresh comment reviewer, fix the root causes of accepted findings, and offer encodings for constraints. `implement` runs it before commit and review.
 - **[why](./why/SKILL.md)** traces a decision through commits and pull requests, separating evidence from inference.
@@ -38,7 +39,6 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 
 - **[diagnosing-bugs](./diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
-- **[tdd](./tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model by challenging terms, stress-testing with scenarios, and updating `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
 - **[threat-modeling](./threat-modeling/SKILL.md)**: The attacker's question list for any change: attack surface, ten questions per entry point, a failure test per defense.

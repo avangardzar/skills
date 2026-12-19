@@ -202,9 +202,10 @@ It's time to look at your feedback loops. Without feedback on how the code it pr
 
 **The Fix**: You need the usual tranche of feedback loops: static types, browser access, and automated tests.
 
-For automated tests, a red-green-refactor loop is critical. This is where the agent writes a failing test first, then fixes the test. This helps give the agent a consistent level of feedback that results in far better code.
+Both TDD skills run only when you invoke them directly or another skill explicitly uses them as a dependency.
 
-I've built a **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill** you can slot into any project. It encourages red-green-refactor and gives the agent plenty of guidance on what makes good and bad tests.
+- Use **[`/tdd`](./skills/engineering/tdd/SKILL.md)** to build one behaviour at a time. The agent writes a failing test, then just enough code to pass it. Both `/implement` and `/implement-spec` use this workflow.
+- Use **[`/tdd-bug-fix`](./skills/engineering/tdd-bug-fix/SKILL.md)** to reproduce a known bug and verify the fix. If a regression test needs extensive setup, the agent uses the closest practical check.
 
 For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** skill that wraps best debugging practices into a disciplined loop, gated phase by phase.
 
@@ -263,6 +264,7 @@ Skills I use daily for code work.
 
 **Dependency-invoked**
 
+- **[tdd](./skills/engineering/tdd/SKILL.md)** builds features or fixes bugs test-first, one behaviour at a time. Both `implement` and `implement-spec` use it.
 - **[tdd-bug-fix](./skills/engineering/tdd-bug-fix/SKILL.md)** reproduces a bug with a focused regression test or the closest practical check, then verifies the fix.
 - **[no-comments](./skills/engineering/no-comments/SKILL.md)**: Run a fresh comment reviewer, fix the root causes of accepted findings, and offer encodings for constraints. `implement` runs it before commit and review.
 - **[why](./skills/engineering/why/SKILL.md)** traces a decision through commits and pull requests, separating evidence from inference.
@@ -275,7 +277,6 @@ Skills I use daily for code work.
 - **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
-- **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[threat-modeling](./skills/engineering/threat-modeling/SKILL.md)**: The attacker's question list for any change: map the attack surface, answer ten questions per entry point with evidence, and turn each defense into a failure test. Planning, `implement`, and `tdd` pull it in.

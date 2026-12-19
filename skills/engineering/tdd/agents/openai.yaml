@@ -1,3 +1,5 @@
 interface:
   display_name: "TDD"
-  short_description: "Test-driven red-green-refactor"
+  short_description: "Build features or fix bugs one failing test at a time"
+policy:
+  allow_implicit_invocation: false
