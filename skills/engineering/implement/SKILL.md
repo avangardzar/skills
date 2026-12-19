@@ -43,6 +43,8 @@ Run typechecking regularly and single test files regularly.
 
 ## no-comments
 
+Run this stage exactly once per invocation of `implement`. Never revisit it after successful completion.
+
 Read and follow the body of [no-comments](../no-comments/SKILL.md) on the code changes made for this work, including uncommitted changes.
 
 ## code-review

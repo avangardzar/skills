@@ -36,7 +36,7 @@ A run has six steps, in order:
 2. Run [threat-modeling](https://aihero.dev/skills-threat-modeling) on the work and the code it touches. A gap stops the run before any code: you agree the fix, the ticket and spec are amended, then the build starts. This catches what planning missed, tickets written before the threat list existed, and work that never went through planning.
 3. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
 4. Typecheck often, run single test files as it goes.
-5. Run [no-comments](https://aihero.dev/skills-no-comments) on the changes made for the work, including any uncommitted changes.
+5. Run [no-comments](https://aihero.dev/skills-no-comments) once per `implement` run on all changes for the work, including uncommitted changes.
 6. Commit to the current branch, then run [code-review](https://aihero.dev/skills-code-review) once on all session commits. The main agent fixes confirmed findings, verifies the fixes itself and commits them without restarting the reviewers.
 
 One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
@@ -77,7 +77,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
 - You can see an actual `tdd` Skill tool call in the trace, not just tests appearing in the diff.
-- Typechecks and single test files run repeatedly during the run. The no-comments pass finishes before commit and review.
+- Typechecks and single test files run repeatedly. Once `no-comments` succeeds, later fixes never restart it.
 - The run reaches a commit on your current branch without you prompting it to carry on.
 - After a fix, the agent reruns only the affected checks at the smallest possible scope (test, file, or suite), then continues where it left off. It repeats the whole cycle only if the fix affects every check.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
