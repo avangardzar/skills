@@ -81,6 +81,11 @@ A **phase** is a chunk of work inside a session: the grilling, the implementatio
 
 Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five questions, the reasoning behind each branch, and why the primary-source cost makes **Continue** the one to rule out first. Make the decision **at** a boundary; mid-phase, continue or split the rest into subagents.
 
+## Design decisions
+
+- Use **`/why`** to trace an existing decision through commits and pull requests.
+- Use **`/architect`** to compare two designs for a specific change before coding.
+
 ## Standalone
 
 Off the main flow entirely.

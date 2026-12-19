@@ -264,6 +264,8 @@ Skills I use daily for code work.
 **Dependency-invoked**
 
 - **[no-comments](./skills/engineering/no-comments/SKILL.md)**: Run a fresh comment reviewer, fix the root causes of accepted findings, and offer encodings for constraints. `implement` runs it before commit and review.
+- **[why](./skills/engineering/why/SKILL.md)** traces a decision through commits and pull requests, separating evidence from inference.
+- **[architect](./skills/engineering/architect/SKILL.md)** compares two designs for a change and recommends one before coding starts.
 
 **Model-invoked**
 

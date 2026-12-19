@@ -1,0 +1,5 @@
+interface:
+  display_name: "Why"
+  short_description: "Trace design decisions through commits and pull requests"
+policy:
+  allow_implicit_invocation: false

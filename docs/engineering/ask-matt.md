@@ -15,6 +15,8 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 | Two skills that look interchangeable | The line between them, and it is usually one concrete test rather than a matter of taste. [grill-me](https://aihero.dev/skills-grill-me) or [grill-with-docs](https://aihero.dev/skills-grill-with-docs) turns on whether you are in a working directory; [grill-with-docs](https://aihero.dev/skills-grill-with-docs) or [wayfinder](https://aihero.dev/skills-wayfinder) turns on whether the effort fits one session |
 | A long session and a decision about the [context](https://www.aihero.dev/ai-coding-dictionary/context) | The ordered tree over the five options at a phase boundary |
 | An existing code change with comments to clean up | [no-comments](https://aihero.dev/skills-no-comments) for a scoped comment pass |
+| A decision you need to explain | [why](https://aihero.dev/skills-why) traces the evidence in commits and pull requests |
+| A change with several possible designs | [architect](https://aihero.dev/skills-architect) compares two designs before coding |
 | A skill you have already picked | Nothing useful. Invoke that skill directly. |
 
 ## Prerequisites

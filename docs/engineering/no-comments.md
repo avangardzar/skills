@@ -8,7 +8,7 @@ A comment survives only when there is evidence that it meets a keep-list excepti
 
 Type `/no-comments` to clean an existing change, or run [implement](https://aihero.dev/skills-implement), which explicitly reads and follows the no-comments `SKILL.md` before commit and review. The dependency-invoked mode leaves the timing in your hands or in the calling skill's workflow.
 
-The skill and agent definition are preserved from pstack. Execution requires the original pstack dependencies, including `poteto-mode`, `why`, `architect`, `principle-fix-root-causes` and `principle-redesign-from-first-principles`. Adaptation to the zar-skills harnesses is pending. You can give it a set of files or a diff. The default scope is the current diff against the base branch, including the working tree.
+The skill and agent definition are preserved from pstack. This plugin includes [why](https://aihero.dev/skills-why) for tracing decisions and [architect](https://aihero.dev/skills-architect) for sketching fixes. The original procedure still requires `poteto-mode`, `principle-fix-root-causes` and `principle-redesign-from-first-principles` from pstack. Adaptation to the zar-skills harnesses is pending. You can give it a set of files or a diff. The default scope is the current diff against the base branch, including the working tree.
 
 ## Common questions
 
