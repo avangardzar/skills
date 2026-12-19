@@ -37,7 +37,7 @@ A run has six steps, in order:
 3. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
 4. Typecheck often, run single test files as it goes.
 5. Run [no-comments](https://aihero.dev/skills-no-comments) on the changes made for the work, including any uncommitted changes.
-6. Commit to the current branch, then run [code-review](https://aihero.dev/skills-code-review) on all commits made in the session. Commit any fixes on top.
+6. Commit to the current branch, then run [code-review](https://aihero.dev/skills-code-review) once on all session commits. The main agent fixes confirmed findings, verifies the fixes itself and commits them without restarting the reviewers.
 
 One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
 

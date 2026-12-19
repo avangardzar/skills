@@ -43,4 +43,4 @@ Read and follow the body of [no-comments](../no-comments/SKILL.md) on the code c
 
 Once done, commit your work to the current branch.
 
-Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top.
+Call the Skill tool with "code-review" exactly once for all commits made in this session. Fix confirmed findings, verify the fixes yourself, and commit them on top. Do not rerun the review or its sub-agents.

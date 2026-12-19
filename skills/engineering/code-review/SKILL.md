@@ -57,7 +57,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Run each applicable reviewer once, in parallel and in the foreground. In Codex, use `gpt-6.2-sol` with `medium` reasoning for Standards and `high` for Spec. Tell each reviewer to perform the review directly without invoking `code-review` or spawning sub-agents.
 
 **Standards sub-agent prompt** should include:
 
