@@ -79,6 +79,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 - You can see an actual `tdd` Skill tool call in the trace, not just tests appearing in the diff.
 - Typechecks and single test files run repeatedly during the run. The no-comments pass finishes before commit and review.
 - The run reaches a commit on your current branch without you prompting it to carry on.
+- After a fix, the agent reruns only the affected checks at the smallest possible scope (test, file, or suite), then continues where it left off. It repeats the whole cycle only if the fix affects every check.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
 
 ## Where it fits

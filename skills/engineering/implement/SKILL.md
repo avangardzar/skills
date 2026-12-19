@@ -16,6 +16,12 @@ Before writing any code, call the Skill tool with "threat-modeling" on the work 
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
+## Rerunning checks
+
+After each fix, rerun only the affected checks at the smallest possible scope (test, file, or suite). Never restart the entire verification cycle unless the fix affects it all.
+
+For reruns, this rule takes precedence over the checklists in this skill and any skills it calls. Keep unaffected results and continue with any remaining checks.
+
 ## Crapper
 
 * Use the crapper tool
