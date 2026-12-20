@@ -106,6 +106,12 @@ Off the main flow entirely.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
+## Clarify a task
+
+- **`/in-your-own-words`**: hear the agent restate your goals and the problem so you can check its understanding.
+- **`/reframe`**: find the expert terms for what you're building, drawing on fields that have solved similar problems, and rewrite the description with them.
+- **`/sharpen`**: go deeper on a defined task by rewriting the prompt around primary material, specific methods, and independent checks.
+
 ## In-progress skills
 
 These skills are available as separate installs while they are in beta.
