@@ -40,6 +40,8 @@ For reruns, this rule takes precedence over the checklists in this skill and any
 * Kill the survivors.
 * Delete dead code.
 
+"Don't run ./avangard test mutator --suite admin-browser (native_mutator_browser.py)
+
 Run typechecking regularly and single test files regularly.
 
 ## no-comments
