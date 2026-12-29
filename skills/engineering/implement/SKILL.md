@@ -40,6 +40,8 @@ For reruns, this rule takes precedence over the checklists in this skill and any
 * Kill the survivors.
 * Delete dead code.
 
+Run the mutator sequentially, one modified source file at a time, specifying only the relevant tests for each file using the `--test-file` flag: `./avangard test mutator --suite <suite> --since <SHA> --test-file <test1> --test-file <test2> <source>`. Use the standard operating mode with automatic worker selection.
+
 "Don't run ./avangard test mutator --suite admin-browser (native_mutator_browser.py)
 
 Run typechecking regularly and single test files regularly.
