@@ -257,10 +257,9 @@ Skills I use daily for code work.
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, using `tdd` for new behaviour and `tdd-bug-fix` for bug fixes, running `no-comments` before commit, and reviewing the committed work with `/code-review`.
+- **[implement](./skills/engineering/implement/SKILL.md)** builds a spec or ticket using `tdd` for new behaviour and `tdd-bug-fix` for fixes. It runs `no-comments` before commit and verifies the final result after `/code-review`.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
-- **[principle-prove-it-works](./skills/engineering/principle-prove-it-works/SKILL.md)** verifies the result directly before the agent reports a task complete.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 **Dependency-invoked**
@@ -268,6 +267,7 @@ Skills I use daily for code work.
 - **[tdd](./skills/engineering/tdd/SKILL.md)** builds features or fixes bugs test-first, one behaviour at a time. Both `implement` and `implement-spec` use it.
 - **[tdd-bug-fix](./skills/engineering/tdd-bug-fix/SKILL.md)** reproduces a bug with a focused regression test or the closest practical check, then verifies the fix.
 - **[no-comments](./skills/engineering/no-comments/SKILL.md)**: Run a fresh comment reviewer, fix the root causes of accepted findings, and offer encodings for constraints. `implement` runs it before commit and review.
+- **[principle-prove-it-works](./skills/engineering/principle-prove-it-works/SKILL.md)** checks the actual result. `implement` runs it after code review and any fixes.
 - **[why](./skills/engineering/why/SKILL.md)** traces a decision through commits and pull requests, separating evidence from inference.
 - **[architect](./skills/engineering/architect/SKILL.md)** compares two designs for a change and recommends one before coding starts.
 - **[principle-fix-root-causes](./skills/engineering/principle-fix-root-causes/SKILL.md)** traces a symptom to the first faulty decision and checks for the same fault elsewhere.

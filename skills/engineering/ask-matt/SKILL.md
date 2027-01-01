@@ -31,7 +31,9 @@ The route most work travels. You have an idea and want it built.
 
    `/implement` uses **`/tdd`** for new behaviour and **`/tdd-bug-fix`** for bug fixes. Each `/implement-spec` implementer uses `/tdd` for its ticket. You can also run either TDD skill directly. Both require a user request or an explicit dependency.
 
-   Both flows close with **`/code-review`**, which checks the diff against standards and the spec. `/implement` runs **`/no-comments`** before commit and review. `/implement-spec` runs one review over the integration branch. For an existing change, invoke `/no-comments` directly to check comments or `/code-review` to review a branch or PR against a fixed point.
+   Both flows use **`/code-review`** to check the diff against standards and the spec. `/implement` runs **`/no-comments`** before commit and review, then finishes with **`/principle-prove-it-works`** to verify the result after any review fixes. `/implement-spec` ends with one review over the integration branch.
+
+   For an existing change, invoke `/no-comments` to check comments, `/code-review` to review a branch or PR against a fixed point, or `/principle-prove-it-works` to see the actual result.
 
    When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
 
@@ -96,7 +98,6 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 
 Off the main flow entirely.
 
-- **`/principle-prove-it-works`** is for when the work looks finished and you want to see it work. Invoke it yourself to have the agent run the feature, read back a value or inspect the actual diff.
 - **`/grill-me`**: the same relentless interview as `/grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `/grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.
 - **`/grilling`** is the interview primitive itself: rounds, the frontier, facts are the agent's job and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in (`/grill-one-by-one` runs the same interview with the rounds swapped for one question at a time, so it carries its own instructions rather than this primitive), and `/triage`, `/wayfinder` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
 - **`/prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.

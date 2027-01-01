@@ -53,3 +53,8 @@ Read and follow the body of [no-comments](../no-comments/SKILL.md) on the code c
 Once done, commit your work to the current branch.
 
 Call the Skill tool with "code-review" exactly once for all commits made in this session. Fix confirmed findings, verify the fixes yourself, and commit them on top. Do not rerun the review or its sub-agents.
+
+## Prove It Works
+
+Before declaring the task complete, read and follow
+[principle-prove-it-works](../principle-prove-it-works/SKILL.md).

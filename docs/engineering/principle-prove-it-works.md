@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-Type `/principle-prove-it-works` when the work looks finished and you want evidence that it meets your request. Only you can start it.
+Type `/principle-prove-it-works` when you want evidence that a change meets your request, or run `/implement`, which explicitly includes this check. The agent cannot start it on its own.
 
 ## What counts as proof
 
@@ -27,4 +27,4 @@ Keep the output visible so you can inspect it now. Commit the script only if som
 
 ## Where it fits
 
-This is a standalone check you can run after [implement](https://aihero.dev/skills-implement) to verify the behaviour you requested. [Ask-matt](https://aihero.dev/skills-ask-matt) maps the other workflows.
+This is the final step of [implement](https://aihero.dev/skills-implement). It checks the result after [code-review](https://aihero.dev/skills-code-review) and any fixes. [Ask-matt](https://aihero.dev/skills-ask-matt) maps the other workflows.
