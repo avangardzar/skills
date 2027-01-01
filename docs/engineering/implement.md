@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it chooses a testing workflow for the change. It typechecks as it goes, runs [no-comments](https://aihero.dev/skills-no-comments) and commits to the current branch. It then runs [code-review](https://aihero.dev/skills-code-review) on the session's commits and commits any fixes.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it chooses a testing workflow for the change. It typechecks as it goes, runs [no-comments](https://aihero.dev/skills-no-comments) and commits to the current branch. It then runs [code-review](https://aihero.dev/skills-code-review) on the session's commits, commits any fixes and checks the final result against your request.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
 
@@ -30,7 +30,7 @@ If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [se
 
 ## What one run does
 
-A run has six steps, in order:
+A run follows these seven steps.
 
 1. Read the ticket and its spec, if it has one, and work out the seams.
 2. Run [threat-modeling](https://aihero.dev/skills-threat-modeling) on the work and the code it touches. A gap stops the run before any code: you agree the fix, the ticket and spec are amended, then the build starts. This catches what planning missed, tickets written before the threat list existed, and work that never went through planning.
@@ -40,6 +40,7 @@ A run has six steps, in order:
 4. Typecheck often, run single test files as it goes.
 5. Run [no-comments](https://aihero.dev/skills-no-comments) once per `implement` run on all changes for the work, including uncommitted changes.
 6. Commit to the current branch, then run [code-review](https://aihero.dev/skills-code-review) once on all session commits. The main agent fixes confirmed findings, verifies the fixes itself and commits them without restarting the reviewers.
+7. Follow `principle-prove-it-works` before reporting completion. Run the feature, read back the actual value or inspect the diff and show what you observed.
 
 One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
 
@@ -53,7 +54,7 @@ The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing
 
 **It finished, but my ticket is still open and the acceptance criteria are still unchecked.**
 
-Correct, and expected. `implement` has no completion step. It ends at the commit and never touches the work item. This is the same on GitHub Issues and on the local markdown tracker, so it is not a tracker integration problem. It fixes the findings `code-review` produces, but does not tick the `- [ ]` boxes on the originating issue. Close the ticket and reconcile the criteria yourself. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
+The final check verifies the result of the work. It leaves the ticket and its checkboxes unchanged on both GitHub Issues and the local Markdown tracker. Close the ticket and reconcile the criteria yourself. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
 
 **Can I point it at all my tickets at once, or run several in parallel?**
 
@@ -83,6 +84,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 - Typechecks and single test files run repeatedly. Once `no-comments` succeeds, later fixes never restart it.
 - The run reaches a commit on your current branch without you prompting it to carry on.
 - After a fix, the agent reruns only the affected checks at the smallest possible scope (test, file, or suite), then continues where it left off. It repeats the whole cycle only if the fix affects every check.
+- After review and any fixes, you can see what the agent checked and how the result compares with your request.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
 
 ## Where it fits
@@ -90,7 +92,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 `implement` is the build step of the main chain:
 
 ```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
+grill-with-docs → to-spec → to-tickets → implement → code-review → principle-prove-it-works → retro
 ```
 
 [To-tickets](https://aihero.dev/skills-to-tickets) produces the tickets and records the dependencies that determine their order. `implement` builds the ticket as written, so settle its scope during planning. After testing, [no-comments](https://aihero.dev/skills-no-comments) checks comments before commit and [code-review](https://aihero.dev/skills-code-review) reviews the committed work.

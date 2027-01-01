@@ -31,7 +31,9 @@ The route most work travels. You have an idea and want it built.
 
    `/implement` uses **`/tdd`** for new behaviour and **`/tdd-bug-fix`** for bug fixes. Each `/implement-spec` implementer uses `/tdd` for its ticket. You can also run either TDD skill directly. Both require a user request or an explicit dependency.
 
-   Both flows close with **`/code-review`**, which checks the diff against standards and the spec. `/implement` runs **`/no-comments`** before commit and review. `/implement-spec` runs one review over the integration branch. For an existing change, invoke `/no-comments` directly to check comments or `/code-review` to review a branch or PR against a fixed point.
+   Both flows use **`/code-review`** to check the diff against standards and the spec. `/implement` runs **`/no-comments`** before commit and review, then finishes with **`/principle-prove-it-works`** to verify the result after any review fixes. `/implement-spec` ends with one review over the integration branch.
+
+   For an existing change, invoke `/no-comments` to check comments, `/code-review` to review a branch or PR against a fixed point, or `/principle-prove-it-works` to see the actual result.
 
    When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
 
